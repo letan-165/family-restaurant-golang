@@ -28,12 +28,13 @@ func main() {
 	// Initialize handlers
 	itemHandler := handlers.NewItemHandler(itemRepo, categoryRepo)
 	categoryHandler := handlers.NewCategoryHandler(categoryRepo)
+	authHandler := handlers.NewAuthHandler(config.DB)
 
 	// Initialize Gin
 	r := gin.Default()
 
 	// Routes
-	routes.SetupRoutes(r, itemHandler, categoryHandler)
+	routes.SetupRoutes(r, itemHandler, categoryHandler, authHandler)
 
 	// Start server
 	port := os.Getenv("PORT")
