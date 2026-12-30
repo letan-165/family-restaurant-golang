@@ -2,6 +2,7 @@ package main
 
 import (
 	"family-restaurant-golang/internal/config"
+	"family-restaurant-golang/internal/middleware"
 	"family-restaurant-golang/internal/modules/handlers"
 	"family-restaurant-golang/internal/modules/repositories"
 	"family-restaurant-golang/internal/routes"
@@ -32,6 +33,9 @@ func main() {
 
 	// Initialize Gin
 	r := gin.Default()
+
+	// Middleware
+	r.Use(middleware.CORSMiddleware())
 
 	// Routes
 	routes.SetupRoutes(r, itemHandler, categoryHandler, authHandler)

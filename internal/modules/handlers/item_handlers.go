@@ -32,6 +32,10 @@ func validateItem(item *models.Item) string {
 		return "Category is required"
 	}
 
+	if !item.Status.IsValid() {
+		return "Invalid item status"
+	}
+
 	return ""
 }
 
